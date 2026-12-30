@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pack It Right</title>
+<meta name="description" content="Her şey o koliye sığacak. Ücretsiz bulmaca oyunu.">
+<meta property="og:title" content="Pack It Right">
+<meta property="og:description" content="Her şey o koliye sığacak. Ücretsiz bulmaca oyunu.">
+<meta property="og:image" content="https://biseferdetasiriz-create.github.io/oyna/ikon.png">
+<link rel="icon" href="ikon.png">
+<style>
+body{font-family:system-ui,sans-serif;margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#0f3d3e;color:#fff;padding:24px;box-sizing:border-box}
+img{width:128px;height:128px;border-radius:28px}
+h1{margin:18px 0 6px;font-size:30px}
+p{margin:0 0 26px;font-size:17px;opacity:.9}
+a{display:block;width:260px;max-width:100%;box-sizing:border-box;padding:16px;margin:7px 0;border-radius:14px;background:#ffc44d;color:#2b1d14;font-weight:700;font-size:18px;text-decoration:none}
+</style>
+</head>
+<body>
+<img src="ikon.png" alt="Pack It Right">
+<h1>Pack It Right</h1>
+<p id="t">Her şey o koliye sığacak. Ücretsiz.</p>
+<a id="ios" href="https://apps.apple.com/app/id6836213328">App Store'dan indir</a>
+<a id="android" href="https://play.google.com/store/apps/details?id=com.paketustasi.app">Google Play'den indir</a>
+<script>
+(function () {
+  var ua = navigator.userAgent;
+  var $ = function (id) { return document.getElementById(id); };
+  if (!/^tr/i.test(navigator.language || '')) {
+    document.documentElement.lang = 'en';
+    $('t').textContent = 'Everything has to fit in the box. Free.';
+    $('ios').textContent = 'Get it on the App Store';
+    $('android').textContent = 'Get it on Google Play';
+  }
+  var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var android = /Android/.test(ua);
+  if (!ios && !android) return;
+  $(ios ? 'android' : 'ios').style.display = 'none';
+  // Uygulama içi tarayıcı yönlendirmeyi engellerse düğme ekranda kalır.
+  location.href = $(ios ? 'ios' : 'android').href;
+})();
+</script>
+</body>
+</html>
